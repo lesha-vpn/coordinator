@@ -6,7 +6,7 @@ import { packTar } from './tar'
 // reboot lives in its own files (R-P5); these scripts only install and (re)start them.
 
 /** Bump whenever any script below changes; the reconciler mixes it into desiredHash. */
-export const SCRIPTS_VERSION = '4'
+export const SCRIPTS_VERSION = '5'
 
 /** Exit codes the reconciler maps to the runbook's error strings (runbook 3.5). */
 export const EXIT_CODES = {
