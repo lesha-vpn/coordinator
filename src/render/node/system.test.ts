@@ -14,6 +14,12 @@ describe('renderSysctl', () => {
     expect(s).toContain('net.ipv4.conf.default.rp_filter = 2')
     expect(s).toContain('net.ipv6.conf.all.forwarding = 0')
   })
+
+  it('sizes the conntrack table for a NAT gateway (2026-12-20 incident)', () => {
+    const s = renderSysctl()
+    expect(s).toContain('net.netfilter.nf_conntrack_max = 65536')
+    expect(s).toContain('net.netfilter.nf_conntrack_tcp_timeout_established = 43200')
+  })
 })
 
 describe('renderRoutingScript', () => {

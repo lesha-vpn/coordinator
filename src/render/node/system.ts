@@ -10,6 +10,11 @@ export function renderSysctl(): string {
     'net.ipv4.conf.default.rp_filter = 2',
     'net.ipv6.conf.all.forwarding = 0',
     'net.ipv6.conf.default.forwarding = 0',
+    '# conntrack: kernel default on low-RAM hosts is too small for a NAT gateway (6656 on 805 MB);',
+    '# a full table drops new connections while established flows keep working.',
+    'net.netfilter.nf_conntrack_max = 65536',
+    '# 12h (kernel default) instead of 5d: stale entries filled the table on the 2026-12-20 incident.',
+    'net.netfilter.nf_conntrack_tcp_timeout_established = 43200',
     '',
   ].join('\n')
 }
